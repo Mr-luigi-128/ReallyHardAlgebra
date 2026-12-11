@@ -9,7 +9,13 @@
         schema: { moveSpeed: {default: 0.08}, turnSpeed: {default: 0.04} },
         tick: function () {
           const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
-          const gp = gamepads[0];
+          let gp = null;
+          for (let i = 0; i < gamepads.length; i++) {
+            if (gamepads[i] && gamepads[i].connected) {
+              gp = gamepads[i];
+              break;
+            }
+          }
           if (!gp) return;
 
           // Right Stick Horizontal (Axis 2) -> Smooth Camera Turning
